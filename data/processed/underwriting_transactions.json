@@ -1,0 +1,158 @@
+[
+  {
+    "timestamp": "2026-06-29 03:10:59",
+    "inputs": {
+      "applicant_age": 32,
+      "gender": "Male",
+      "state": "TX",
+      "vehicle_type": "SUV",
+      "vehicle_age": 3,
+      "annual_mileage": 12000,
+      "driving_experience": 14,
+      "previous_claims": 1,
+      "claim_amount_history": 1250.0,
+      "policy_type": "Standard",
+      "credit_score": 710,
+      "accidents_last_5_years": 0,
+      "violations_last_5_years": 1
+    },
+    "predictions": {
+      "risk_score": 60,
+      "risk_level": "MEDIUM",
+      "claim_probability": 82,
+      "fraud_score": 2,
+      "recommended_premium": 1283,
+      "decision": "MANUAL_REVIEW"
+    }
+  },
+  {
+    "timestamp": "2026-06-29 03:21:05",
+    "inputs": {
+      "applicant_age": 32,
+      "gender": "Male",
+      "state": "TX",
+      "vehicle_type": "SUV",
+      "vehicle_age": 3,
+      "annual_mileage": 12000,
+      "driving_experience": 14,
+      "previous_claims": 1,
+      "claim_amount_history": 1250.0,
+      "policy_type": "Standard",
+      "credit_score": 710,
+      "accidents_last_5_years": 0,
+      "violations_last_5_years": 1
+    },
+    "predictions": {
+      "risk_score": 60,
+      "risk_level": "MEDIUM",
+      "claim_probability": 50,
+      "fraud_score": 3,
+      "recommended_premium": 1298,
+      "decision": "MANUAL_REVIEW"
+    }
+  },
+  {
+    "timestamp": "2026-06-29 03:22:56",
+    "inputs": {
+      "applicant_age": 32,
+      "gender": "Male",
+      "state": "TX",
+      "vehicle_type": "SUV",
+      "vehicle_age": 3,
+      "annual_mileage": 12000,
+      "driving_experience": 14,
+      "previous_claims": 1,
+      "claim_amount_history": 1250.0,
+      "policy_type": "Standard",
+      "credit_score": 710,
+      "accidents_last_5_years": 0,
+      "violations_last_5_years": 1
+    },
+    "predictions": {
+      "risk_score": 60,
+      "risk_level": "MEDIUM",
+      "claim_probability": 50,
+      "fraud_score": 3,
+      "recommended_premium": 1298,
+      "decision": "MANUAL_REVIEW"
+    }
+  },
+  {
+    "timestamp": "2026-06-29 04:03:25",
+    "inputs": {
+      "applicant_age": 38,
+      "gender": "Male",
+      "state": "CA",
+      "vehicle_type": "Sedan",
+      "vehicle_age": 2,
+      "annual_mileage": 10000,
+      "driving_experience": 14,
+      "previous_claims": 0,
+      "claim_amount_history": 0.0,
+      "policy_type": "Standard",
+      "credit_score": 760,
+      "accidents_last_5_years": 0,
+      "violations_last_5_years": 1
+    },
+    "predictions": {
+      "risk_score": 20,
+      "risk_level": "LOW",
+      "claim_probability": 15,
+      "fraud_score": 2,
+      "recommended_premium": 747,
+      "decision": "APPROVE"
+    }
+  },
+  {
+    "timestamp": "2026-06-29 04:06:31",
+    "inputs": {
+      "applicant_age": 38,
+      "gender": "Male",
+      "state": "FL",
+      "vehicle_type": "Truck",
+      "vehicle_age": 2,
+      "annual_mileage": 10000,
+      "driving_experience": 14,
+      "previous_claims": 0,
+      "claim_amount_history": 0.0,
+      "policy_type": "Standard",
+      "credit_score": 760,
+      "accidents_last_5_years": 0,
+      "violations_last_5_years": 1
+    },
+    "predictions": {
+      "risk_score": 20,
+      "risk_level": "LOW",
+      "claim_probability": 15,
+      "fraud_score": 2,
+      "recommended_premium": 1197,
+      "decision": "APPROVE"
+    }
+  },
+  {
+    "timestamp": "2026-06-29 04:06:54",
+    "inputs": {
+      "applicant_age": 38,
+      "gender": "Male",
+      "state": "FL",
+      "vehicle_type": "SUV",
+      "vehicle_age": 2,
+      "annual_mileage": 12000,
+      "driving_experience": 14,
+      "previous_claims": 0,
+      "claim_amount_history": 0.0,
+      "policy_type": "Standard",
+      "credit_score": 560,
+      "accidents_last_5_years": 0,
+      "violations_last_5_years": 1
+    },
+    "predictions": {
+      "risk_score": 99,
+      "risk_level": "HIGH",
+      "claim_probability": 74,
+      "fraud_score": 32,
+      "recommended_premium": 1531,
+      "decision": "MANUAL_REVIEW"
+    }
+  }
+]

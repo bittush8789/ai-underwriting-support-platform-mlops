@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura Underwriting | P&C Policy Support Suite</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Style -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-logo">
+                    <i class="fa-solid fa-shield-halved text-accent"></i>
+                </div>
+                <div class="brand-text">
+                    <h2>Aura</h2>
+                    <span>Underwriting</span>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="active" data-tab="dashboard">
+                        <a href="#"><i class="fa-solid fa-chart-line"></i> <span>Dashboard</span></a>
+                    </li>
+                    <li data-tab="application">
+                        <a href="#"><i class="fa-solid fa-file-invoice"></i> <span>Evaluate Risk</span></a>
+                    </li>
+                    <li data-tab="history">
+                        <a href="#"><i class="fa-solid fa-clock-rotate-left"></i> <span>Underwriting Log</span></a>
+                    </li>
+                    <li data-tab="monitoring">
+                        <a href="#"><i class="fa-solid fa-chart-bar"></i> <span>System Telemetry</span></a>
+                    </li>
+                </ul>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="server-status">
+                    <span class="status-indicator online"></span>
+                    <span class="status-text">FastAPI Server Active</span>
+                </div>
+                <div class="version">v2.0.0</div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="content-header">
+                <div class="header-title">
+                    <h1 id="page-title">Operational Dashboard</h1>
+                    <p id="page-subtitle" class="text-muted">High-level telemetry of automated policy reviews</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-secondary btn-icon" id="theme-toggle-btn" style="margin-right: 12px;">
+                        <i class="fa-solid fa-sun"></i>
+                    </button>
+                    <button class="btn btn-primary btn-icon" id="quick-evaluate-btn">
+                        <i class="fa-solid fa-plus"></i> New Application
+                    </button>
+                </div>
+            </header>
+
+            <!-- Stats Bar -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon bg-blue-dim"><i class="fa-solid fa-receipt"></i></div>
+                    <div class="stat-info">
+                        <span class="stat-label">Evaluated Policies</span>
+                        <h3 class="stat-value" id="stat-total-apps">0</h3>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon bg-orange-dim"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                    <div class="stat-info">
+                        <span class="stat-label">Average Risk Index</span>
+                        <h3 class="stat-value" id="stat-avg-risk">0</h3>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon bg-green-dim"><i class="fa-solid fa-dollar-sign"></i></div>
+                    <div class="stat-info">
+                        <span class="stat-label">Avg Recommended Premium</span>
+                        <h3 class="stat-value" id="stat-avg-premium">$0</h3>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon bg-red-dim"><i class="fa-solid fa-ban"></i></div>
+                    <div class="stat-info">
+                        <span class="stat-label">Auto-Rejections</span>
+                        <h3 class="stat-value" id="stat-rejection-rate">0%</h3>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Content Container -->
+            <div class="content-body">
+                
+                <!-- TAB 1: DASHBOARD -->
+                <section id="tab-dashboard" class="tab-panel active">
+                    <div class="dashboard-grid">
+                        <div class="card chart-card span-8">
+                            <div class="card-header">
+                                <h3>Volume & Underwriting Decisions</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="chart-container">
+                                    <canvas id="decision-distribution-chart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card chart-card span-4">
+                            <div class="card-header">
+                                <h3>Risk Categories Distribution</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="chart-container">
+                                    <canvas id="risk-category-chart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card chart-card span-6">
+                            <div class="card-header">
+                                <h3>Average Premium by Policy Tier</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="chart-container">
+                                    <canvas id="premium-vehicle-chart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card chart-card span-6">
+                            <div class="card-header">
+                                <h3>Credit Score vs Claims History</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="chart-container">
+                                    <canvas id="risk-scatter-chart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB 2: APPLICATION FORM -->
+                <section id="tab-application" class="tab-panel">
+                    <div class="app-split-container">
+                        <!-- Left: Form -->
+                        <div class="card form-card">
+                            <div class="card-header">
+                                <h3>Underwriting Intake Portal</h3>
+                                <p class="text-muted">Choose your intake method and submit the application profile.</p>
+                            </div>
+                            <div class="card-body">
+                                <div class="sub-tabs-container">
+                                    <div class="sub-tabs">
+                                        <button type="button" class="sub-tab active" data-subtab="upload-pdf">
+                                            <i class="fa-solid fa-file-pdf"></i> Upload PDF
+                                        </button>
+                                        <button type="button" class="sub-tab" data-subtab="upload-txt">
+                                            <i class="fa-solid fa-file-lines"></i> Upload TXT
+                                        </button>
+                                        <button type="button" class="sub-tab" data-subtab="paste">
+                                            <i class="fa-solid fa-paste"></i> Paste Text
+                                        </button>
+                                        <button type="button" class="sub-tab" data-subtab="manual">
+                                            <i class="fa-solid fa-keyboard"></i> Manual Entry
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Manual Form Panel -->
+                                <div class="sub-tab-panel" id="subtab-panel-manual" style="display: none;">
+                                    <form id="underwriting-form">
+                                        <div class="form-row">
+                                            <div class="form-group col-4">
+                                                <label for="applicant_age">Applicant Age</label>
+                                                <input type="number" id="applicant_age" name="applicant_age" required min="18" max="100" placeholder="32">
+                                            </div>
+                                            <div class="form-group col-4">
+                                                <label for="gender">Gender</label>
+                                                <select id="gender" name="gender" required>
+                                                    <option value="" disabled selected>Select...</option>
+                                                    <option value="Male">Male</option>
+                                                    <option value="Female">Female</option>
+                                                    <option value="Non-Binary">Non-Binary</option>
+                                                </select>
+                                            </div>
+                                            <div class="form-group col-4">
+                                                <label for="credit_score">Credit Score</label>
+                                                <input type="number" id="credit_score" name="credit_score" required min="300" max="850" placeholder="710">
+                                            </div>
+                                        </div>
+                                        <div class="form-row">
+                                            <div class="form-group col-4">
+                                                <label for="driving_experience">Driving Exp (Years)</label>
+                                                <input type="number" id="driving_experience" name="driving_experience" required min="0" max="80" placeholder="14">
+                                            </div>
+                                            <div class="form-group col-4">
+                                                <label for="accidents_last_5_years">Accidents (Last 5y)</label>
+                                                <input type="number" id="accidents_last_5_years" name="accidents_last_5_years" required min="0" max="10" placeholder="0">
+                                            </div>
+                                            <div class="form-group col-4">
+                                                <label for="violations_last_5_years">Violations (Last 5y)</label>
+                                                <input type="number" id="violations_last_5_years" name="violations_last_5_years" required min="0" max="10" placeholder="1">
+                                            </div>
+                                        </div>
+                                        <div class="form-row">
+                                            <div class="form-group col-4">
+                                                <label for="vehicle_type">Vehicle Type</label>
+                                                <select id="vehicle_type" name="vehicle_type" required>
+                                                    <option value="" disabled selected>Select...</option>
+                                                    <option value="Sedan">Sedan</option>
+                                                    <option value="SUV">SUV</option>
+                                                    <option value="Truck">Truck</option>
+                                                    <option value="Sports">Sports</option>
+                                                    <option value="Coupe">Coupe</option>
+                                                </select>
+                                            </div>
+                                            <div class="form-group col-4">
+                                                <label for="vehicle_age">Vehicle Age (Years)</label>
+                                                <input type="number" id="vehicle_age" name="vehicle_age" required min="0" max="50" placeholder="3">
+                                            </div>
+                                            <div class="form-group col-4">
+                                                <label for="annual_mileage">Annual Mileage</label>
+                                                <input type="number" id="annual_mileage" name="annual_mileage" required min="0" max="150000" placeholder="12000">
+                                            </div>
+                                        </div>
+                                        <div class="form-row">
+                                            <div class="form-group col-4">
+                                                <label for="policy_type">Policy Type</label>
+                                                <select id="policy_type" name="policy_type" required>
+                                                    <option value="" disabled selected>Select...</option>
+                                                    <option value="Basic">Basic</option>
+                                                    <option value="Standard">Standard</option>
+                                                    <option value="Premium">Premium</option>
+                                                </select>
+                                            </div>
+                                            <div class="form-group col-4">
+                                                <label for="state">State</label>
+                                                <select id="state" name="state" required>
+                                                    <option value="" disabled selected>Select...</option>
+                                                    <option value="TX">TX (Texas)</option>
+                                                    <option value="CA">CA (California)</option>
+                                                    <option value="NY">NY (New York)</option>
+                                                    <option value="FL">FL (Florida)</option>
+                                                    <option value="IL">IL (Illinois)</option>
+                                                </select>
+                                            </div>
+                                            <div class="form-group col-4">
+                                                <label for="previous_claims">Previous Claims</label>
+                                                <input type="number" id="previous_claims" name="previous_claims" required min="0" max="20" placeholder="1">
+                                            </div>
+                                        </div>
+                                        <div class="form-row">
+                                            <div class="form-group col-12">
+                                                <label for="claim_amount_history">Claim History Amount ($)</label>
+                                                <input type="number" id="claim_amount_history" name="claim_amount_history" required min="0" max="500000" placeholder="1250">
+                                            </div>
+                                        </div>
+                                        <div class="form-actions font-sm">
+                                            <button type="reset" class="btn btn-secondary">Clear</button>
+                                            <button type="submit" class="btn btn-primary" id="btn-submit-application">
+                                                <i class="fa-solid fa-calculator"></i> Run Underwriting Analysis
+                                            </button>
+                                        </div>
+                                    </form>
+                                </div>
+
+                                <!-- Paste Text Panel -->
+                                <div class="sub-tab-panel" id="subtab-panel-paste" style="display: none;">
+                                    <form id="paste-form">
+                                        <div class="form-row">
+                                            <div class="form-group col-12">
+                                                <label for="paste-textarea">Paste Raw Application Text</label>
+                                                <textarea id="paste-textarea" name="text" placeholder="Application ID: UW-10001&#10;&#10;Applicant Age: 22&#10;Gender: Male&#10;State: Texas&#10;Vehicle Type: Sports Car&#10;Vehicle Age: 8&#10;Driving Experience: 3&#10;Previous Claims: 4&#10;Annual Mileage: 20000&#10;Credit Score: 580&#10;Accidents Last 5 Years: 3&#10;Violations Last 5 Years: 2&#10;Claim History Amount: 5000" required rows="12" style="font-family: monospace; resize: vertical;"></textarea>
+                                            </div>
+                                        </div>
+                                        <div class="form-actions mt-3">
+                                            <button type="reset" class="btn btn-secondary">Clear</button>
+                                            <button type="submit" class="btn btn-primary" id="btn-submit-paste">
+                                                <i class="fa-solid fa-wand-magic-sparkles"></i> Extract & Analyze
+                                            </button>
+                                        </div>
+                                    </form>
+                                </div>
+
+                                <!-- Upload PDF Panel -->
+                                <div class="sub-tab-panel active" id="subtab-panel-upload-pdf">
+                                    <form id="upload-pdf-form">
+                                        <div class="upload-zone" id="upload-pdf-zone">
+                                            <div class="upload-zone-content" id="upload-pdf-zone-content">
+                                                <i class="fa-solid fa-cloud-arrow-up upload-icon"></i>
+                                                <h4>Drag & drop PDF application file here</h4>
+                                                <p class="text-muted">Supports .pdf files only</p>
+                                                <button type="button" class="btn btn-secondary btn-sm" id="btn-select-file-pdf">Choose File</button>
+                                                <input type="file" id="file-input-pdf" name="file" accept=".pdf" style="display: none;">
+                                            </div>
+                                            <div class="file-info d-none" id="file-info-pdf">
+                                                <i class="fa-solid fa-file-pdf text-accent file-icon"></i>
+                                                <div class="file-meta">
+                                                    <span class="file-name" id="file-name-pdf">application.pdf</span>
+                                                    <span class="file-size text-muted font-xs" id="file-size-pdf">145 KB</span>
+                                                </div>
+                                                <button type="button" class="btn-remove-file" id="btn-remove-file-pdf"><i class="fa-solid fa-xmark"></i></button>
+                                            </div>
+                                        </div>
+                                        <div class="form-actions mt-3">
+                                            <button type="submit" class="btn btn-primary w-100" id="btn-submit-upload-pdf" disabled>
+                                                <i class="fa-solid fa-wand-magic-sparkles"></i> Extract & Analyze
+                                            </button>
+                                        </div>
+                                    </form>
+                                </div>
+
+                                <!-- Upload TXT Panel -->
+                                <div class="sub-tab-panel" id="subtab-panel-upload-txt" style="display: none;">
+                                    <form id="upload-txt-form">
+                                        <div class="upload-zone" id="upload-txt-zone">
+                                            <div class="upload-zone-content" id="upload-txt-zone-content">
+                                                <i class="fa-solid fa-cloud-arrow-up upload-icon"></i>
+                                                <h4>Drag & drop TXT application file here</h4>
+                                                <p class="text-muted">Supports .txt files only</p>
+                                                <button type="button" class="btn btn-secondary btn-sm" id="btn-select-file-txt">Choose File</button>
+                                                <input type="file" id="file-input-txt" name="file" accept=".txt" style="display: none;">
+                                            </div>
+                                            <div class="file-info d-none" id="file-info-txt">
+                                                <i class="fa-solid fa-file-lines text-accent file-icon"></i>
+                                                <div class="file-meta">
+                                                    <span class="file-name" id="file-name-txt">application.txt</span>
+                                                    <span class="file-size text-muted font-xs" id="file-size-txt">145 KB</span>
+                                                </div>
+                                                <button type="button" class="btn-remove-file" id="btn-remove-file-txt"><i class="fa-solid fa-xmark"></i></button>
+                                            </div>
+                                        </div>
+                                        <div class="form-actions mt-3">
+                                            <button type="submit" class="btn btn-primary w-100" id="btn-submit-upload-txt" disabled>
+                                                <i class="fa-solid fa-wand-magic-sparkles"></i> Extract & Analyze
+                                            </button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right: Analysis Panel -->
+                        <div class="card result-card empty" id="result-panel">
+                            <!-- Placeholder -->
+                            <div class="result-placeholder" id="result-placeholder">
+                                <div class="placeholder-icon">
+                                    <i class="fa-solid fa-bolt"></i>
+                                </div>
+                                <h4>Ready for Evaluation</h4>
+                                <p>Provide details in the application form and run the prediction models to generate a decision profile.</p>
+                            </div>
+
+                            <!-- Loading State -->
+                            <div class="result-loading d-none" id="result-loading">
+                                <div class="spinner"></div>
+                                <h4>Inference Pipeline Executing...</h4>
+                                <p>Retrieving model registry models, calculating composite feature weights, and generating decision scores.</p>
+                            </div>
+
+                            <!-- Realized Results -->
+                            <div class="result-content d-none" id="result-content">
+                                <!-- Warning Banner -->
+                                <div class="warning-banner d-none" id="validation-warning-banner" style="margin-bottom: 16px;">
+                                    <div class="warning-header" style="display: flex; align-items: center; gap: 8px; color: var(--color-review); margin-bottom: 6px;">
+                                        <i class="fa-solid fa-triangle-exclamation"></i>
+                                        <strong class="font-sm">Intake Warnings:</strong>
+                                    </div>
+                                    <ul class="warning-list" id="validation-warning-list" style="margin: 0; padding-left: 20px; color: #d1d5db; font-size: 11px; line-height: 1.4;">
+                                    </ul>
+                                </div>
+                                <div class="result-section decision-header">
+                                    <div class="decision-badge" id="decision-badge">MANUAL REVIEW</div>
+                                    <div class="decision-text">
+                                        <span class="label">Auto-Review Decision</span>
+                                        <h2 id="decision-title">MANUAL REVIEW REQUIRED</h2>
+                                    </div>
+                                </div>
+
+                                <div class="result-grid">
+                                    <!-- Risk Score -->
+                                    <div class="score-card">
+                                        <span class="card-label">Risk Profile Index</span>
+                                        <div class="gauge-wrapper">
+                                            <div class="gauge-score" id="risk-score-value">82</div>
+                                            <svg class="gauge-svg" viewBox="0 0 100 100">
+                                                <circle class="gauge-bg" cx="50" cy="50" r="40"></circle>
+                                                <circle class="gauge-fill" id="risk-gauge-fill" cx="50" cy="50" r="40" stroke-dasharray="251.2" stroke-dashoffset="251.2"></circle>
+                                            </svg>
+                                        </div>
+                                        <div class="score-sub" id="risk-level-value">High</div>
+                                    </div>
+
+                                    <!-- Fraud Score -->
+                                    <div class="score-card">
+                                        <span class="card-label">Fraud Indicator Score</span>
+                                        <div class="gauge-wrapper">
+                                            <div class="gauge-score" id="fraud-score-value">11%</div>
+                                            <svg class="gauge-svg" viewBox="0 0 100 100">
+                                                <circle class="gauge-bg" cx="50" cy="50" r="40"></circle>
+                                                <circle class="gauge-fill" id="fraud-gauge-fill" cx="50" cy="50" r="40" stroke-dasharray="251.2" stroke-dashoffset="251.2"></circle>
+                                            </svg>
+                                        </div>
+                                        <div class="score-sub" id="fraud-status-value">Safe</div>
+                                    </div>
+                                </div>
+
+                                <!-- Claim Probability -->
+                                <div class="result-section claim-section">
+                                    <div class="section-label">
+                                        <span>Claim Probability Score</span>
+                                        <span class="value" id="claim-probability-value">73%</span>
+                                    </div>
+                                    <div class="progress-bar-container">
+                                        <div class="progress-bar-fill" id="claim-probability-fill" style="width: 73%"></div>
+                                    </div>
+                                </div>
+
+                                <!-- Premium Recommendation -->
+                                <div class="result-section premium-section">
+                                    <h3>Recommended Premium</h3>
+                                    <div class="premium-details">
+                                        <div class="premium-row total">
+                                            <span>Calculated Premium</span>
+                                            <span class="val text-accent" id="premium-recommended-value">$1,450</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Underwriting Analysis Report Box -->
+                                <div class="result-section report-section mt-3">
+                                    <div class="section-label" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                                        <span class="font-xs text-muted" style="text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600;">Analysis Report</span>
+                                        <button type="button" class="btn btn-secondary btn-xs" id="copy-report-btn" style="padding: 2px 6px; font-size: 10px;">
+                                            <i class="fa-regular fa-copy"></i> Copy
+                                        </button>
+                                    </div>
+                                    <pre class="report-box" id="report-text-box" style="font-family: 'Courier New', Courier, monospace; background: var(--bg-input); border: 1px solid var(--border-color); padding: 12px; border-radius: 6px; color: var(--text-primary); font-size: 11px; margin-top: 8px; line-height: 1.4; overflow-x: auto; text-align: left;"></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB 3: LOGS HISTORY -->
+                <section id="tab-history" class="tab-panel">
+                    <div class="card history-card">
+                        <div class="card-header history-header">
+                            <div>
+                                <h3>Underwriting Audit Ledger</h3>
+                                <p class="text-muted font-sm">A persistent historical record of evaluated insurance submissions.</p>
+                            </div>
+                            <div class="history-actions">
+                                <button class="btn btn-secondary btn-icon" id="refresh-history-btn">
+                                    <i class="fa-solid fa-rotate"></i> Refresh
+                                </button>
+                            </div>
+                        </div>
+                        <div class="card-body no-padding">
+                            <div class="table-responsive">
+                                <table class="history-table" id="history-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Timestamp</th>
+                                            <th>Applicant Info</th>
+                                            <th>Vehicle Profile</th>
+                                            <th>Risk Index</th>
+                                            <th>Fraud Indicator</th>
+                                            <th>Claim Prob</th>
+                                            <th>Premium</th>
+                                            <th>Decision</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="history-table-body">
+                                        <!-- Dynamic Content -->
+                                        <tr>
+                                            <td colspan="8" class="text-center text-muted">No records found. Run a new application to log items.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB 4: SYSTEM MONITORING -->
+                <section id="tab-monitoring" class="tab-panel">
+                    <div class="monitoring-container">
+                        <div class="monitor-grid">
+                            <div class="card span-6">
+                                <div class="card-header">
+                                    <h3>Application Health Monitor</h3>
+                                </div>
+                                <div class="card-body">
+                                    <div class="health-indicators">
+                                        <div class="health-row">
+                                            <span>FastAPI Core Status:</span>
+                                            <strong class="text-green" id="health-api-status">Operational</strong>
+                                        </div>
+                                        <div class="health-row">
+                                            <span>Last Check Event:</span>
+                                            <span id="health-api-timestamp">-</span>
+                                        </div>
+                                        <div class="health-row">
+                                            <span>Model Registry Cache:</span>
+                                            <strong class="text-green" id="health-models-loaded">Connected (4/4 Models)</strong>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="card span-6">
+                                <div class="card-header">
+                                    <h3>Prometheus Telemetry Scraper</h3>
+                                </div>
+                                <div class="card-body">
+                                    <p>FastAPI exports operational telemetry variables at the scrape target:</p>
+                                    <div class="code-box">
+                                        <code>GET /metrics</code>
+                                        <button class="btn btn-secondary btn-xs" id="copy-metrics-url-btn">
+                                            <i class="fa-regular fa-copy"></i> Scrape
+                                        </button>
+                                    </div>
+                                    <p class="text-muted font-sm mt-3">Prometheus pulls API requests total counts, route request latencies, and ML model inference runtimes automatically.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="card span-12">
+                                <div class="card-header">
+                                    <h3>Maintenance Shortcuts</h3>
+                                </div>
+                                <div class="card-body">
+                                    <p>Verify raw json data payloads directly.</p>
+                                    <div class="action-buttons-list">
+                                        <a href="/metrics" target="_blank" class="btn btn-secondary">
+                                            <i class="fa-solid fa-database"></i> View /metrics Scrape Data
+                                        </a>
+                                        <a href="/health" target="_blank" class="btn btn-secondary">
+                                            <i class="fa-solid fa-file-code"></i> View /health JSON Check
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+    
+    <!-- Toast element -->
+    <div class="toast" id="toast-container">Toast notification message</div>
+
+    <!-- Script -->
+    <script src="app.js"></script>
+</body>
+</html>
